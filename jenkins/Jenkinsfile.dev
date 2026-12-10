@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Jenkins is connected to GitHub!'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                dir('client') {
+                    bat 'docker build -t library-frontend:test .'
+                }
+            }
+        }
+
+        stage('Verify Docker Image') {
+            steps {
+                bat 'docker images library-frontend:test'
+            }
+        }
+    }
+}
